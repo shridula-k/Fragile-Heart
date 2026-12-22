@@ -1,0 +1,6 @@
+{
+  "name": "Tap to Shatter My Heart",
+  "description": "A cute, humorous interactive heart-shattering web experience where an overly dramatic heart reacts to your every tap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

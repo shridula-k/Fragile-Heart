@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F3F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-soft: #E8F0ED;
+  --border-subtle: #D2E0DA;
+  --ink-primary: #172B24;
+  --ink-muted: #4E665D;
+  --accent-rose: #C92A2A;
+  --accent-rose-deep: #9E1B1B;
+  --accent-rose-soft: #F3C4C4;
+  --accent-gold: #D99520;
+  --accent-gold-soft: #FBE6BA;
+  --accent-mint: #1B5A43;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.6deg);
+  }
+}
+
+@keyframes heartbeat-calm {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.045);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.028);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat-nervous {
+  0%, 100% {
+    transform: scale(1) translateX(0);
+  }
+  25% {
+    transform: scale(1.03) translateX(-2px);
+  }
+  50% {
+    transform: scale(0.985) translateX(2px);
+  }
+  75% {
+    transform: scale(1.02) translateX(-1px);
+  }
+}
+
+@keyframes hit-shake {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15% { transform: translate(-11px, 3px) rotate(-4deg) scale(0.94); }
+  30% { transform: translate(10px, -4px) rotate(3.5deg) scale(1.05); }
+  45% { transform: translate(-7px, 2px) rotate(-2.5deg) scale(0.97); }
+  60% { transform: translate(6px, -2px) rotate(1.8deg) scale(1.02); }
+  75% { transform: translate(-3px, 1px) rotate(-1deg) scale(0.99); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes screen-bump {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 4px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(var(--rot));
+  }
+}
+
+@keyframes tear-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.8);
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  15% {
+    transform: translate(-50%, -8px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.98);
+  }
+}
+
+@keyframes heal-pulse {
+  0% { transform: scale(0.88) rotate(-3deg); opacity: 0.6; }
+  45% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  75% { transform: scale(0.98) rotate(-0.5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes munch-bounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.07, 0.94) rotate(-2deg); }
+  50% { transform: scale(0.95, 1.07) rotate(2deg); }
+  75% { transform: scale(1.04, 0.97) rotate(-1deg); }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+.animate-heartbeat-calm {
+  animation: heartbeat-calm 2.2s ease-in-out infinite;
+}
+
+.animate-heartbeat-nervous {
+  animation: heartbeat-nervous 0.65s ease-in-out infinite;
+}
+
+.animate-hit-shake {
+  animation: hit-shake 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-screen-bump {
+  animation: screen-bump 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pop-in {
+  animation: pop-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-heal-pulse {
+  animation: heal-pulse 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-munch-bounce {
+  animation: munch-bounce 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tear-fall {
+  animation: tear-fall 1.6s ease-in infinite;
+}
+
+.animate-float-up-fade {
+  animation: float-up-fade 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-particle-burst {
+  animation: particle-burst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes polaroid-zoom-out {
+  0% {
+    opacity: 0;
+    transform: translate(0px, -24px) scale(0.18) rotate(0deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.09) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes modal-zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes backdrop-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-polaroid-zoom-out {
+  animation: polaroid-zoom-out 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-zoom-in {
+  animation: modal-zoom-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-fade {
+  animation: backdrop-fade 0.18s ease-out forwards;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-24px) translateX(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(52vh) translateX(var(--drift, 18px)) rotate(180deg);
+  }
+  100% {
+    transform: translateY(108vh) translateX(0px) rotate(360deg);
+  }
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slow-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-snow-fall {
+  animation: snow-fall linear infinite;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 34s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-heartbeat-calm,
+  .animate-heartbeat-nervous,
+  .animate-tear-fall,
+  .animate-polaroid-zoom-out,
+  .animate-snow-fall,
+  .animate-slow-spin,
+  .animate-slow-spin-reverse {
+    animation: none;
+  }
+}
